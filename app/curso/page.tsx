@@ -5,7 +5,7 @@ import { ArrowUpRight, Laptop, Mail, Users } from 'lucide-react'
 export const metadata: Metadata = {
   title: 'Taller de escritura creativa | Camila Maraio',
   description:
-    'Taller online de 3 meses. Hacé de la escritura un hábito y andate con el plan de tu proyecto literario. Febrero 2027. Cupos limitados.',
+    'Taller online de 3 meses. Hacé de la escritura un hábito, aprendé a observar y encontrá las temáticas que te representan para armar tu proyecto literario. Febrero 2027. Cupos limitados.',
 }
 
 const WHATSAPP_URL =
@@ -38,17 +38,17 @@ const highlights = [
   {
     Icon: Mail,
     title: 'Te llega a tu casa',
-    text: 'Un cuadernillo con 60 actividades conectadas entre sí (5 por semana) y un kit de escritura.',
+    text: 'Un cuadernillo que combina 60 actividades con herramientas para llevarlas a cabo, y un cuaderno, ambos hechos especialmente para el taller. También un kit con lapicera y demás utensilios para que comiences las actividades.',
   },
   {
     Icon: Laptop,
     title: 'Cuaderno + computadora',
-    text: 'Combinamos la escritura a mano con la escritura en compu. El cuaderno es la herramienta para después escribir en la pantalla. Te vas con las 60 actividades hechas en tu cuaderno y con más de 10.000 palabras escritas en la compu.',
+    text: 'Usamos la escritura manual como herramienta para la escritura en computadora. En tres meses vas a tener 60 actividades hechas, más de 10.000 palabras escritas en computadora y una planificación armada de tu proyecto literario.',
   },
   {
     Icon: Users,
-    title: 'Un taller muy personalizado',
-    text: 'Hay intercambio todo el tiempo, con vos y con el resto de los participantes, y meets para compartir y charlar cada actividad.',
+    title: 'Taller personalizado',
+    text: 'Cada semana, antes de arrancar con las actividades, nos juntamos por meet para explicarlas: son 4 meets por mes. Además, resolvés tus dudas y charlás uno a uno conmigo por Telegram. Hay lecturas con los demás participantes y publicación de los textos en mis redes sociales (con autorización de sus autores).',
   },
 ]
 
@@ -70,7 +70,7 @@ export default function CursoPage() {
         <header className="text-center">
           <h1 className="font-serif text-3xl leading-tight">Taller de escritura creativa</h1>
           <p className="mt-3 text-lg text-muted-foreground">
-            Hacé de la escritura un hábito y andate con el plan de tu proyecto literario.
+            Hacé de la escritura un hábito, aprendé a observar y a encontrar las temáticas que te representan, para poder armar tu proyecto literario.
           </p>
           <p className="mt-4 inline-block rounded-full border border-border bg-card px-4 py-1.5 text-sm">
             Online · Febrero 2027 · 3 meses · <strong className="font-medium">Cupos limitados</strong>
