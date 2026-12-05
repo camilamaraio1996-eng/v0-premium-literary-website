@@ -38,7 +38,7 @@ const highlights = [
   {
     Icon: Mail,
     title: 'Te llega a tu casa',
-    text: 'Un cuadernillo que combina 60 actividades con herramientas para llevarlas a cabo, y un cuaderno, ambos hechos especialmente para el taller. También un kit con lapicera y demás utensilios para que comiences las actividades.',
+    text: 'Una libreta que combina 60 actividades para adentrarnos en tu forma de ver el mundo, con información complementaria para llevarlas a cabo. También un cuaderno, lapicera y demás utensilios para comenzar. Todo el kit fue pensado y diseñado para el taller.',
   },
   {
     Icon: Laptop,
@@ -85,7 +85,9 @@ export default function CursoPage() {
               </span>
               <div>
                 <h2 className="text-base font-medium">{title}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+                <p lang="es" className="mt-1 text-justify text-sm text-muted-foreground hyphens-auto">
+                  {text}
+                </p>
               </div>
             </div>
           ))}
