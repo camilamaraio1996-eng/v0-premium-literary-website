@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowUpRight, BookOpen, Mic, NotebookPen } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Mic, NotebookPen, Pencil } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Links',
-  description: 'WhatsApp, diario, libro y podcast de Camila Maraio.',
+  description: 'WhatsApp, taller de escritura, diario, libro y podcast de Camila Maraio.',
 }
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -22,6 +22,13 @@ const links = [
     href: 'https://wa.me/5491162752386?text=Hola%20Cami%2C%20te%20escribo%20por%20tu%20tarjeta',
     Icon: WhatsAppIcon,
     external: true,
+  },
+  {
+    label: 'Taller de escritura',
+    sub: 'Online · Febrero 2027 · Cupos limitados',
+    href: '/curso',
+    Icon: Pencil,
+    external: false,
   },
   {
     label: 'Mi diario',
