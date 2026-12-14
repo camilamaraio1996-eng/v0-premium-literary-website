@@ -28,10 +28,6 @@ export const metadata: Metadata = {
   },
 }
 
-/* ------------------------------------------------------------------ */
-/* Cosas que podés cambiar vos                                         */
-/* ------------------------------------------------------------------ */
-
 const WHATSAPP_INFO_URL =
   'https://wa.me/5491162752386?text=Hola%20Cami%2C%20quiero%20info%20del%20taller%20de%20escritura%20creativa'
 
@@ -61,10 +57,10 @@ const palette = {
 /* ------------------------------------------------------------------ */
 
 const stats = [
-  { n: '60', label: 'actividades' },
-  { n: '12', label: 'semanas' },
-  { n: '+10.000', label: 'palabras en la compu (objetivo)' },
-  { n: '1', label: 'meet por semana' },
+  { n: '60', short: 'actividades', long: 'actividades' },
+  { n: '12', short: 'semanas', long: 'semanas' },
+  { n: '+10.000', short: 'palabras en compu', long: 'palabras en la compu (objetivo)' },
+  { n: '1', short: 'meet semanal', long: 'meet por semana' },
 ]
 
 const comesWith = [
@@ -136,30 +132,14 @@ const weekDays = [
 const kitItems = [
   { title: 'Diario', text: 'Donde escribís a mano cada ejercicio.' },
   { title: 'Guía', text: 'Las 60 actividades, con la información para hacerlas.' },
-  { title: 'Lapicera y utensilios', text: 'Todo lo necesario para empezar. El kit entero está pensado para el taller.' },
+  { title: 'Lapicera y utensilios', text: 'Todo lo necesario para empezar.' },
 ]
 
 const together = [
-  {
-    Icon: Video,
-    title: 'Meets',
-    text: 'Cada semana te explico las actividades en un meet: son 4 por mes.',
-  },
-  {
-    Icon: MessageCircle,
-    title: 'Uno a uno',
-    text: 'Resolvés tus dudas y charlás conmigo directo por Telegram.',
-  },
-  {
-    Icon: BookOpen,
-    title: 'Lecturas',
-    text: 'Leés y comentás los textos de los demás participantes.',
-  },
-  {
-    Icon: Share2,
-    title: 'Tus textos, visibles',
-    text: 'Publico tus textos en mis redes, con autorización de cada autor.',
-  },
+  { Icon: Video, title: 'Meets', text: 'Un meet por semana para explicarte las actividades.' },
+  { Icon: MessageCircle, title: 'Uno a uno', text: 'Tus dudas conmigo, directo por Telegram.' },
+  { Icon: BookOpen, title: 'Lecturas', text: 'Leés y comentás los textos de los demás.' },
+  { Icon: Share2, title: 'Tus textos, visibles', text: 'Los publico en mis redes, con tu autorización.' },
 ]
 
 const steps = [
@@ -181,8 +161,8 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 /** Las cuatro esquinas finas que tienen las tapas de los cuadernos. */
-function Corners({ className = 'border-white/60', inset = 'left-4 top-4' }: { className?: string; inset?: string }) {
-  const size = 'absolute h-7 w-7 sm:h-9 sm:w-9 pointer-events-none'
+function Corners({ className = 'border-white/60' }: { className?: string }) {
+  const size = 'absolute h-6 w-6 sm:h-9 sm:w-9 pointer-events-none'
   return (
     <>
       <span aria-hidden className={`${size} ${className} left-3 top-3 rounded-tl-xl border-l border-t sm:left-4 sm:top-4`} />
@@ -194,14 +174,33 @@ function Corners({ className = 'border-white/60', inset = 'left-4 top-4' }: { cl
 }
 
 function Section({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`px-5 py-14 sm:py-20 ${className}`}>{children}</section>
+  return <section className={`px-5 py-10 sm:py-20 ${className}`}>{children}</section>
 }
 
-function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+function Heading({ eyebrow, title, light = false }: { eyebrow: string; title: string; light?: boolean }) {
   return (
-    <p className={`text-xs uppercase tracking-[0.25em] ${light ? 'text-[var(--crema)]/75' : 'text-[var(--musgo-claro)]'}`}>
-      {children}
-    </p>
+    <div className="text-center">
+      <p className={`text-[11px] uppercase tracking-[0.25em] sm:text-xs ${light ? 'text-[var(--crema)]/75' : 'text-[var(--musgo-claro)]'}`}>
+        {eyebrow}
+      </p>
+      <h2 className="mt-2 font-serif text-2xl leading-tight sm:mt-3 sm:text-4xl">{title}</h2>
+    </div>
+  )
+}
+
+/** En el celular las tarjetas se deslizan hacia el costado; en la compu quedan en grilla. */
+function Swipe({ children, cols = 'md:grid-cols-3' }: { children: ReactNode; cols?: string }) {
+  return (
+    <>
+      <div
+        className={`-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-10 md:grid md:gap-4 md:overflow-visible md:px-0 md:pb-0 ${cols}`}
+      >
+        {children}
+      </div>
+      <p className="mt-1 flex items-center justify-center gap-1 text-xs text-muted-foreground md:hidden" aria-hidden>
+        Deslizá <ArrowRight className="h-3.5 w-3.5" />
+      </p>
+    </>
   )
 }
 
@@ -209,7 +208,7 @@ function MeetButton({ onDark = false, className = '' }: { onDark?: boolean; clas
   return (
     <a
       href={meetHref}
-      className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-medium transition hover:-translate-y-0.5 ${
+      className={`group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-medium transition hover:-translate-y-0.5 sm:px-7 sm:py-4 ${
         onDark ? 'bg-[var(--crema)] text-[#3b4229]' : 'bg-primary text-primary-foreground'
       } ${className}`}
     >
@@ -220,18 +219,18 @@ function MeetButton({ onDark = false, className = '' }: { onDark?: boolean; clas
   )
 }
 
-function WhatsAppButton({ onDark = false, className = '' }: { onDark?: boolean; className?: string }) {
+/** En el celular es un círculo con el ícono; en la compu dice "Escribime por WhatsApp". */
+function WhatsAppButton({ className = '' }: { className?: string }) {
   return (
     <a
       href={WHATSAPP_INFO_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-full border px-7 py-4 text-base transition hover:-translate-y-0.5 ${
-        onDark ? 'border-[var(--crema)]/60 text-[var(--crema)]' : 'border-primary/50 text-primary'
-      } ${className}`}
+      aria-label="Escribime por WhatsApp"
+      className={`inline-flex items-center justify-center gap-2 rounded-full border border-[var(--crema)]/60 text-[var(--crema)] transition hover:-translate-y-0.5 h-[52px] w-[52px] flex-none sm:h-auto sm:w-auto sm:px-7 sm:py-4 sm:text-base ${className}`}
     >
       <WhatsAppIcon className="h-5 w-5" />
-      Escribime por WhatsApp
+      <span className="hidden sm:inline">Escribime por WhatsApp</span>
     </a>
   )
 }
@@ -252,9 +251,9 @@ export default async function CursoPage() {
   const kitVideo = settings['curso_kit_video'] || ''
 
   return (
-    <main style={palette} className="min-h-screen bg-background pb-24 text-foreground md:pb-0">
+    <main style={palette} className="min-h-screen bg-background pb-20 text-foreground md:pb-0">
       {/* ---------------- Portada ---------------- */}
-      <header className="relative overflow-hidden bg-[var(--musgo)] px-5 pb-16 pt-14 text-center text-[var(--crema)] sm:pb-24 sm:pt-20">
+      <header className="relative overflow-hidden bg-[var(--musgo)] px-5 pb-9 pt-9 text-center text-[var(--crema)] sm:pb-24 sm:pt-20">
         <Corners className="border-white/40" />
         <div className="mx-auto max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-700">
           <Image
@@ -262,34 +261,38 @@ export default async function CursoPage() {
             alt="Camila Maraio"
             width={294}
             height={414}
-            className="mx-auto mb-8 h-auto w-20 sm:w-24"
+            className="mx-auto mb-4 h-auto w-12 sm:mb-8 sm:w-24"
             priority
           />
-          <Eyebrow light>Taller de escritura creativa</Eyebrow>
-          <h1 className="mt-4 font-serif text-4xl leading-[1.1] sm:text-6xl">
+          <p className="text-[11px] uppercase tracking-[0.25em] text-[var(--crema)]/75 sm:text-xs">
+            Taller de escritura creativa
+          </p>
+          <h1 className="mt-3 font-serif text-[1.75rem] leading-[1.15] sm:mt-4 sm:text-6xl sm:leading-[1.1]">
             Escribí todos los días y conocete escribiendo
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[var(--crema)]/85">
-            Un taller online de tres meses para hacer de la escritura un hábito, encontrar las temáticas que te
-            representan y salir con tu proyecto literario armado.
+          <p className="mx-auto mt-3 max-w-xl text-[0.95rem] leading-snug text-[var(--crema)]/85 sm:mt-6 sm:text-lg sm:leading-relaxed">
+            Tres meses online para hacer de la escritura un hábito y salir con tu proyecto literario armado.
           </p>
-          <p className="mt-6 inline-block rounded-full border border-[var(--crema)]/40 px-5 py-2 text-sm">
-            Online · Febrero 2027 · 3 meses · <strong className="font-medium">Cupos limitados</strong>
+          <p className="mt-4 inline-block rounded-full border border-[var(--crema)]/40 px-4 py-1.5 text-xs sm:mt-6 sm:px-5 sm:py-2 sm:text-sm">
+            Online · Febrero 2027 · <strong className="font-medium">Cupos limitados</strong>
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <MeetButton onDark className="w-full sm:w-auto" />
-            <WhatsAppButton onDark className="w-full sm:w-auto" />
+          <div className="mt-5 flex items-center justify-center gap-2 sm:mt-8 sm:gap-3">
+            <MeetButton onDark className="flex-1 sm:flex-none" />
+            <WhatsAppButton />
           </div>
         </div>
       </header>
 
       {/* ---------------- Números ---------------- */}
       <div className="border-b border-border bg-card">
-        <dl className="mx-auto grid max-w-4xl grid-cols-2 gap-y-6 px-5 py-8 text-center sm:grid-cols-4">
-          {stats.map(({ n, label }) => (
-            <div key={label}>
-              <dt className="font-serif text-3xl text-primary sm:text-4xl">{n}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{label}</dd>
+        <dl className="mx-auto grid max-w-4xl grid-cols-4 gap-2 px-3 py-4 text-center sm:px-5 sm:py-8">
+          {stats.map(({ n, short, long }) => (
+            <div key={short}>
+              <dt className="font-serif text-xl text-primary sm:text-4xl">{n}</dt>
+              <dd className="mt-0.5 text-[11px] leading-tight text-muted-foreground sm:mt-1 sm:text-sm">
+                <span className="sm:hidden">{short}</span>
+                <span className="hidden sm:inline">{long}</span>
+              </dd>
             </div>
           ))}
         </dl>
@@ -298,17 +301,14 @@ export default async function CursoPage() {
       {/* ---------------- De A a B ---------------- */}
       <Section>
         <div className="mx-auto max-w-4xl">
-          <div className="text-center">
-            <Eyebrow>El recorrido</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl">Con qué llegás y con qué te vas</h2>
-          </div>
+          <Heading eyebrow="El recorrido" title="Con qué llegás y con qué te vas" />
 
-          <div className="mt-10 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
-            <div className="rounded-2xl border border-border bg-card p-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--musgo-claro)]">Llegás con</p>
-              <ul className="mt-4 flex flex-col gap-3">
+          <div className="mt-6 grid items-stretch gap-2 sm:mt-10 sm:gap-4 md:grid-cols-[1fr_auto_1fr]">
+            <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--musgo-claro)]">Llegás con</p>
+              <ul className="mt-2 flex flex-col gap-1.5 text-sm sm:mt-4 sm:gap-3 sm:text-base">
                 {comesWith.map((t) => (
-                  <li key={t} className="flex gap-3 text-muted-foreground">
+                  <li key={t} className="flex gap-2.5 text-muted-foreground">
                     <span aria-hidden className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[var(--musgo-claro)]" />
                     {t}
                   </li>
@@ -318,14 +318,14 @@ export default async function CursoPage() {
 
             <div className="grid place-items-center text-primary" aria-hidden>
               <ArrowRight className="hidden h-8 w-8 md:block" />
-              <ArrowDown className="h-8 w-8 md:hidden" />
+              <ArrowDown className="h-6 w-6 md:hidden" />
             </div>
 
-            <div className="relative rounded-2xl bg-[var(--musgo)] p-6 text-[var(--crema)]">
-              <p className="text-xs uppercase tracking-[0.2em] text-[var(--crema)]/70">Te vas con</p>
-              <ul className="mt-4 flex flex-col gap-3">
+            <div className="rounded-2xl bg-[var(--musgo)] p-4 text-[var(--crema)] sm:p-6">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--crema)]/70">Te vas con</p>
+              <ul className="mt-2 flex flex-col gap-1.5 text-sm sm:mt-4 sm:gap-3 sm:text-base">
                 {leavesWith.map((t) => (
-                  <li key={t} className="flex gap-3">
+                  <li key={t} className="flex gap-2.5">
                     <span aria-hidden className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[var(--crema)]" />
                     {t}
                   </li>
@@ -339,56 +339,60 @@ export default async function CursoPage() {
       {/* ---------------- Tres pilares ---------------- */}
       <Section className="bg-card">
         <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <Eyebrow>Lo que vas a trabajar</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl">Tres cosas que cambian cómo escribís</h2>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <Heading eyebrow="Lo que vas a trabajar" title="Tres cosas que cambian cómo escribís" />
+          <Swipe>
             {pillars.map(({ Icon, title, text }, i) => (
-              <div key={title} className="rounded-2xl border border-border bg-background p-6">
+              <div
+                key={title}
+                className="w-[78%] flex-none snap-center rounded-2xl border border-border bg-background p-5 md:w-auto md:p-6"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--musgo)] text-[var(--crema)]">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--musgo)] text-[var(--crema)] sm:h-12 sm:w-12">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="font-serif text-3xl text-[var(--musgo-claro)]/60">0{i + 1}</span>
+                  <span className="font-serif text-2xl text-[var(--musgo-claro)]/60 sm:text-3xl">0{i + 1}</span>
                 </div>
-                <h3 className="mt-5 font-serif text-xl">{title}</h3>
-                <p lang="es" className="mt-2 text-muted-foreground">
+                <h3 className="mt-4 font-serif text-lg sm:text-xl">{title}</h3>
+                <p lang="es" className="mt-1.5 text-sm text-muted-foreground sm:text-base">
                   {text}
                 </p>
               </div>
             ))}
-          </div>
+          </Swipe>
         </div>
       </Section>
 
       {/* ---------------- Camino de 3 meses ---------------- */}
       <Section>
         <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <Eyebrow>Cómo son los 3 meses</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl">Un paso por mes</h2>
-          </div>
-          <ol className="mt-12 grid gap-8 md:grid-cols-3 md:gap-5">
+          <Heading eyebrow="Cómo son los 3 meses" title="Un paso por mes" />
+          <Swipe>
             {months.map(({ n, title, weeks, text, chips, bg }) => (
-              <li key={n} className={`relative rounded-2xl border border-border ${bg} p-6 pt-9`}>
-                <span className="absolute -top-5 left-6 grid h-10 w-10 place-items-center rounded-full bg-primary font-serif text-lg text-primary-foreground">
-                  {n}
-                </span>
-                <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{weeks}</p>
-                <h3 className="mt-1 font-serif text-2xl">{title}</h3>
-                <p className="mt-2 text-muted-foreground">{text}</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
+              <div
+                key={n}
+                className={`w-[85%] flex-none snap-center rounded-2xl border border-border ${bg} p-5 md:w-auto md:p-6`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-primary font-serif text-base text-primary-foreground">
+                    {n}
+                  </span>
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{weeks}</p>
+                    <h3 className="font-serif text-xl leading-tight sm:text-2xl">{title}</h3>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm text-muted-foreground sm:text-base">{text}</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
                   {chips.map((c) => (
-                    <li key={c} className="rounded-full border border-primary/30 bg-background/60 px-3 py-1 text-sm">
+                    <li key={c} className="rounded-full border border-primary/30 bg-background/60 px-2.5 py-0.5 text-xs sm:px-3 sm:py-1 sm:text-sm">
                       {c}
                     </li>
                   ))}
                 </ul>
-              </li>
+              </div>
             ))}
-          </ol>
-          <p className="mx-auto mt-10 max-w-xl text-center italic text-muted-foreground">
+          </Swipe>
+          <p className="mx-auto mt-5 max-w-xl text-center text-sm italic text-muted-foreground sm:mt-10 sm:text-base">
             No se trata de terminar una obra en tres meses. Se trata de escribir todos los días, encontrar sobre qué
             querés escribir y salir con el camino armado.
           </p>
@@ -398,45 +402,40 @@ export default async function CursoPage() {
       {/* ---------------- Cómo es cada semana ---------------- */}
       <Section className="bg-card">
         <div className="mx-auto max-w-4xl">
-          <div className="text-center">
-            <Eyebrow>Cómo es cada semana</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl">Un ritmo simple para sostener el hábito</h2>
-          </div>
+          <Heading eyebrow="Cómo es cada semana" title="Un ritmo simple para sostener el hábito" />
 
-          <div className="mt-10 rounded-2xl border border-border bg-background p-6 sm:p-8">
+          <div className="mt-6 rounded-2xl border border-border bg-background p-4 sm:mt-10 sm:p-8">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-[var(--musgo)] text-[var(--crema)]">
-                <Video className="h-5 w-5" />
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-[var(--musgo)] text-[var(--crema)] sm:h-10 sm:w-10">
+                <Video className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
-              <p className="text-muted-foreground">
-                <strong className="font-medium text-foreground">Un meet semanal</strong> para explicarte las actividades de la semana.
+              <p className="text-sm text-muted-foreground sm:text-base">
+                <strong className="font-medium text-foreground">Un meet semanal</strong> para explicarte las
+                actividades de la semana.
               </p>
             </div>
 
-            <ol className="mt-6 grid grid-cols-5 gap-2 sm:gap-3">
+            <ol className="mt-4 grid grid-cols-5 gap-1.5 sm:mt-6 sm:gap-3">
               {weekDays.map(({ d, text }) => (
                 <li
                   key={d}
-                  className={`rounded-xl border p-3 text-center ${
-                    d === '5'
-                      ? 'border-transparent bg-[var(--musgo)] text-[var(--crema)]'
-                      : 'border-border bg-card'
+                  className={`rounded-xl border p-2 text-center sm:p-3 ${
+                    d === '5' ? 'border-transparent bg-[var(--musgo)] text-[var(--crema)]' : 'border-border bg-card'
                   }`}
                 >
-                  <p className="text-xs uppercase tracking-wider opacity-70">Día</p>
-                  <p className="font-serif text-2xl">{d}</p>
-                  <p className="mt-1 text-xs sm:text-sm">{text}</p>
+                  <p className="text-[10px] uppercase tracking-wider opacity-70 sm:text-xs">Día</p>
+                  <p className="font-serif text-xl sm:text-2xl">{d}</p>
+                  <p className="mt-0.5 text-[11px] leading-tight sm:text-sm">{text}</p>
                 </li>
               ))}
             </ol>
 
-            <p className="mt-6 text-center text-muted-foreground">
-              Cinco actividades por semana, sesenta en total. Las hacés a mano en tu Diario y el día cinco pasás lo
-              trabajado a la computadora.{' '}
+            <p className="mt-4 text-center text-sm text-muted-foreground sm:mt-6 sm:text-base">
+              Las hacés a mano en tu Diario y el día cinco pasás lo trabajado a la computadora.{' '}
               <strong className="font-medium text-foreground">
                 Desde la primera semana ya escribís tus textos en la compu
               </strong>
-              : así vas juntando material para tu obra desde el principio y llegás a más de 10.000 palabras.
+              : así vas juntando material para tu obra y llegás a más de 10.000 palabras.
             </p>
           </div>
         </div>
@@ -445,12 +444,9 @@ export default async function CursoPage() {
       {/* ---------------- El kit ---------------- */}
       <Section className="bg-[var(--musgo)] text-[var(--crema)]">
         <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <Eyebrow light>Te llega a tu casa</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl">Un kit hecho para el taller</h2>
-          </div>
+          <Heading light eyebrow="Te llega a tu casa" title="Un kit hecho para el taller" />
 
-          <div className={`mt-10 grid gap-4 ${kitVideo ? 'md:grid-cols-2' : 'mx-auto max-w-3xl'}`}>
+          <div className={`mt-6 grid gap-3 sm:mt-10 sm:gap-4 ${kitVideo ? 'md:grid-cols-2' : 'mx-auto max-w-3xl'}`}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <Image
                 src={kitImage}
@@ -478,11 +474,11 @@ export default async function CursoPage() {
             )}
           </div>
 
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <ul className="mt-4 grid gap-2 sm:mt-8 sm:gap-4 md:grid-cols-3">
             {kitItems.map(({ title, text }) => (
-              <li key={title} className="relative rounded-2xl border border-[var(--crema)]/25 p-6">
-                <h3 className="font-serif text-xl">{title}</h3>
-                <p className="mt-2 text-[var(--crema)]/80">{text}</p>
+              <li key={title} className="rounded-2xl border border-[var(--crema)]/25 px-4 py-3 sm:p-6">
+                <h3 className="font-serif text-lg sm:text-xl">{title}</h3>
+                <p className="mt-0.5 text-sm text-[var(--crema)]/80 sm:mt-2 sm:text-base">{text}</p>
               </li>
             ))}
           </ul>
@@ -492,20 +488,15 @@ export default async function CursoPage() {
       {/* ---------------- Acompañamiento ---------------- */}
       <Section>
         <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <Eyebrow>Un taller personalizado</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl">No escribís solo</h2>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <Heading eyebrow="Un taller personalizado" title="No escribís solo" />
+          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-4 md:grid-cols-4">
             {together.map(({ Icon, title, text }) => (
-              <div key={title} className="flex gap-4 rounded-2xl border border-border bg-card p-5">
-                <span className="grid h-11 w-11 flex-none place-items-center rounded-lg bg-background text-primary">
+              <div key={title} className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-background text-primary sm:h-11 sm:w-11">
                   <Icon className="h-5 w-5" />
                 </span>
-                <div>
-                  <h3 className="text-base font-medium">{title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{text}</p>
-                </div>
+                <h3 className="mt-3 text-sm font-medium sm:text-base">{title}</h3>
+                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{text}</p>
               </div>
             ))}
           </div>
@@ -515,30 +506,32 @@ export default async function CursoPage() {
       {/* ---------------- Cómo anotarte ---------------- */}
       <Section className="bg-card">
         <div className="mx-auto max-w-4xl">
-          <div className="text-center">
-            <Eyebrow>Cómo anotarte</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl">Empezás con un meet</h2>
-          </div>
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+          <Heading eyebrow="Cómo anotarte" title="Empezás con un meet" />
+          <ol className="mt-6 flex flex-col gap-2 sm:mt-10 md:grid md:grid-cols-3 md:gap-4">
             {steps.map(({ n, title, text }) => (
-              <li key={n} className="rounded-2xl border border-border bg-background p-6 text-center">
-                <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-primary font-serif text-lg text-primary-foreground">
+              <li
+                key={n}
+                className="flex items-center gap-4 rounded-2xl border border-border bg-background px-4 py-3 md:flex-col md:p-6 md:text-center"
+              >
+                <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-primary font-serif text-base text-primary-foreground sm:h-11 sm:w-11 sm:text-lg">
                   {n}
                 </span>
-                <h3 className="mt-4 font-serif text-xl">{title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+                <div>
+                  <h3 className="font-serif text-base sm:mt-2 sm:text-xl">{title}</h3>
+                  <p className="text-xs text-muted-foreground sm:mt-1 sm:text-sm">{text}</p>
+                </div>
               </li>
             ))}
           </ol>
 
-          <div id="meet" className="mx-auto mt-14 max-w-xl scroll-mt-8">
+          <div id="meet" className="mx-auto mt-10 max-w-xl scroll-mt-6 sm:mt-14">
             <div className="text-center">
               <h3 className="font-serif text-2xl sm:text-3xl">Reservá tu meet</h3>
-              <p className="mt-2 text-muted-foreground">
+              <p className="mt-1.5 text-sm text-muted-foreground sm:mt-2 sm:text-base">
                 Dejame tu nombre y tu WhatsApp, y yo te confirmo por ahí el día y la hora.
               </p>
             </div>
-            <div className="mt-6">
+            <div className="mt-5 sm:mt-6">
               <MeetForm />
             </div>
           </div>
@@ -546,26 +539,26 @@ export default async function CursoPage() {
       </Section>
 
       {/* ---------------- Cierre ---------------- */}
-      <section className="relative overflow-hidden bg-[var(--musgo)] px-5 py-16 text-center text-[var(--crema)] sm:py-24">
+      <section className="relative overflow-hidden bg-[var(--musgo)] px-5 py-10 text-center text-[var(--crema)] sm:py-24">
         <Corners className="border-white/40" />
         <div className="mx-auto max-w-xl">
-          <h2 className="font-serif text-3xl sm:text-4xl">Los cupos son limitados</h2>
-          <p className="mt-4 text-lg text-[var(--crema)]/85">
+          <h2 className="font-serif text-2xl sm:text-4xl">Los cupos son limitados</h2>
+          <p className="mt-2 text-[0.95rem] text-[var(--crema)]/85 sm:mt-4 sm:text-lg">
             Reservá un meet conmigo y te cuento todo el taller.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <MeetButton onDark className="w-full sm:w-auto" />
-            <WhatsAppButton onDark className="w-full sm:w-auto" />
+          <div className="mt-5 flex items-center justify-center gap-2 sm:mt-8 sm:gap-3">
+            <MeetButton onDark className="flex-1 sm:flex-none" />
+            <WhatsAppButton />
           </div>
-          <a href="/links" className="mt-10 inline-block text-sm text-[var(--crema)]/70 hover:text-[var(--crema)]">
+          <a href="/links" className="mt-6 inline-block text-sm text-[var(--crema)]/70 hover:text-[var(--crema)] sm:mt-10">
             ← Volver a los links
           </a>
         </div>
       </section>
 
       {/* ---------------- Botón fijo en el celular ---------------- */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--crema)]/20 bg-[var(--musgo)]/95 px-5 py-3 backdrop-blur md:hidden">
-        <MeetButton onDark className="w-full py-3" />
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--crema)]/20 bg-[var(--musgo)]/95 px-5 py-2.5 backdrop-blur md:hidden">
+        <MeetButton onDark className="w-full !py-3" />
       </div>
     </main>
   )
