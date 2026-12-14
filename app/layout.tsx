@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   authors: [{ name: 'Camila Maraio' }],
   manifest: '/manifest.json',
   icons: {
-    icon: '/camila-logo.png',
-    shortcut: '/camila-logo.png',
-    apple: '/camila-logo.png',
+    icon: '/icon-cm.png',
+    shortcut: '/icon-cm.png',
+    apple: '/apple-icon.png',
   },
   openGraph: {
     type: 'website',

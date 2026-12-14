@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { Settings, LayoutDashboard, FileText, BookOpen, Mail, Users, LogOut, Home, Heart, FileJson, Menu, X } from 'lucide-react'
+import { Settings, LayoutDashboard, FileText, BookOpen, Mail, Users, LogOut, Home, Heart, FileJson, Menu, X, PenLine } from 'lucide-react'
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -17,6 +17,7 @@ const navItems = [
   { href: '/admin/posts', label: 'Entradas', icon: FileText },
   { href: '/admin/recommendations', label: 'Biblioteca', icon: Heart },
   { href: '/admin/podcasts', label: 'Podcasts', icon: FileJson },
+  { href: '/admin/taller', label: 'Taller', icon: PenLine },
   { href: '/admin/preorders', label: 'Reservas', icon: Users },
   { href: '/admin/messages', label: 'Mensajes', icon: Mail },
 ]

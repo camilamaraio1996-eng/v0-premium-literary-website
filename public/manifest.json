@@ -9,14 +9,14 @@
   "scope": "/",
   "icons": [
     {
-      "src": "/logo.png",
-      "sizes": "1254x1254",
+      "src": "/icon-cm.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/logo.png",
-      "sizes": "1254x1254",
+      "src": "/icon-cm.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }

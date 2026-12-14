@@ -59,11 +59,11 @@ export default function LinksPage() {
       <div className="w-full max-w-md text-center">
         <div className="mx-auto mb-5 grid h-24 w-24 place-items-center rounded-full border border-border bg-card">
           <Image
-            src="/logo-cm.png"
+            src="/logo-camila.png"
             alt="Camila Maraio"
-            width={600}
-            height={384}
-            className="h-auto w-14"
+            width={294}
+            height={414}
+            className="h-auto w-12"
             priority
           />
         </div>
