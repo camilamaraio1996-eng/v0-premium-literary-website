@@ -32,6 +32,7 @@ export async function getNavigationData() {
     { href: '/recomendaciones', label: normalizedValue },
     { href: '/podcasts', label: settingsMap['nav_podcasts'] || 'PÓDCAST' },
     { href: '/autor', label: settingsMap['nav_autor'] || 'AUTORA' },
+    { href: '/curso', label: 'TALLER' },
   ]
 
   return {

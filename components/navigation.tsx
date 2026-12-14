@@ -18,6 +18,7 @@ const defaultNavLinks = [
   { href: '/recomendaciones', label: 'Biblioteca' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/autor', label: 'Autora' },
+  { href: '/curso', label: 'Taller' },
 ]
 
 export function Navigation({ navItems = defaultNavLinks, siteTitle = 'Camila Maraio' }: NavigationProps) {
@@ -59,14 +60,16 @@ export function Navigation({ navItems = defaultNavLinks, siteTitle = 'Camila Mar
           </div>
           
           {/* Mobile Navigation Links - single line with elegant separators */}
-          <nav className="flex items-center justify-center flex-nowrap gap-1 sm:gap-1.5 pb-2 px-1">
+          <nav className="flex items-center justify-center flex-nowrap gap-0.5 sm:gap-1.5 pb-2 px-1">
             {navItems.map((link, index) => (
               <React.Fragment key={link.href}>
                 <Link
                   href={link.href}
                   className={cn(
                     'text-[9px] sm:text-[10px] tracking-[0.05em] uppercase transition-colors duration-300 hover:text-primary whitespace-nowrap',
-                    pathname === link.href
+                    link.href === '/curso'
+                      ? 'rounded-full bg-[#5f6350] px-1.5 py-0.5 font-medium text-[#f2ede6] hover:text-[#f2ede6]'
+                      : pathname === link.href
                       ? 'text-primary font-semibold'
                       : 'text-muted-foreground'
                   )}
@@ -74,7 +77,7 @@ export function Navigation({ navItems = defaultNavLinks, siteTitle = 'Camila Mar
                   {link.label}
                 </Link>
                 {index < navItems.length - 1 && (
-                  <span className="text-muted-foreground/30 text-[8px] mx-0.5">—</span>
+                  <span className="text-muted-foreground/30 text-[7px] sm:text-[8px] mx-px sm:mx-0.5">—</span>
                 )}
               </React.Fragment>
             ))}
@@ -99,7 +102,9 @@ export function Navigation({ navItems = defaultNavLinks, siteTitle = 'Camila Mar
                   href={link.href}
                   className={cn(
                     'text-sm tracking-wider uppercase transition-all duration-300 whitespace-nowrap',
-                    pathname === link.href
+                    link.href === '/curso'
+                      ? 'rounded-full bg-[#5f6350] px-4 py-1 font-medium text-[#f2ede6] hover:bg-[#4f5342]'
+                      : pathname === link.href
                       ? 'text-primary font-semibold'
                       : 'text-muted-foreground hover:text-primary'
                   )}
