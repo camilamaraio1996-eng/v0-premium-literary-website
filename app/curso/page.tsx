@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
 import { getSiteSettings } from '@/lib/cms'
 import { MeetForm } from '@/components/curso/meet-form'
+import { PhotoCarousel, type CarouselSlide } from '@/components/curso/photo-carousel'
 import {
   ArrowDown,
   ArrowRight,
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     title: 'Taller de escritura creativa | Camila Maraio',
     description:
       'Escribí todos los días, conocete escribiendo y salí con tu proyecto literario armado. Online · Febrero 2027 · Cupos limitados.',
-    images: [{ url: '/images/kit-taller.jpg', width: 1280, height: 960 }],
+    images: [{ url: '/images/taller-1-cuadernos.jpg', width: 2576, height: 2576 }],
   },
 }
 
@@ -247,8 +248,39 @@ export default async function CursoPage() {
   } catch {
     settings = {}
   }
-  const kitImage = settings['curso_kit_image'] || '/images/kit-taller.jpg'
+  const kitImage = settings['curso_kit_image'] || '/images/taller-1-cuadernos.jpg'
   const kitVideo = settings['curso_kit_video'] || ''
+
+  // Fotos que se deslizan: 1) los cuadernos (se cambia desde el panel Taller), 2) el cuaderno abierto, 3) el índice, 4) el video (si lo cargás).
+  const slides: CarouselSlide[] = [
+    { type: 'image', src: kitImage, alt: 'La Guía y el Diario del taller', width: 1, height: 1 },
+    {
+      type: 'image',
+      src: '/images/taller-2-cuaderno-abierto.jpg',
+      alt: 'La Guía abierta en la página de bienvenida',
+      width: 1,
+      height: 1,
+    },
+    {
+      type: 'image',
+      src: '/images/taller-3-indice.jpg',
+      alt: 'El índice de la Guía: las 12 semanas del taller y los cuadros',
+      width: 1050,
+      height: 1500,
+    },
+    ...(kitVideo
+      ? [
+          {
+            type: 'video',
+            src: kitVideo,
+            alt: 'Camila mostrando el kit del taller',
+            width: 4,
+            height: 5,
+            poster: kitImage,
+          } as CarouselSlide,
+        ]
+      : []),
+  ]
 
   return (
     <main style={palette} className="min-h-screen bg-background pb-20 text-foreground md:pb-0">
@@ -446,32 +478,8 @@ export default async function CursoPage() {
         <div className="mx-auto max-w-5xl">
           <Heading light eyebrow="Te llega a tu casa" title="Un kit hecho para el taller" />
 
-          <div className={`mt-6 grid gap-3 sm:mt-10 sm:gap-4 ${kitVideo ? 'md:grid-cols-2' : 'mx-auto max-w-3xl'}`}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <Image
-                src={kitImage}
-                alt="El kit del taller: Diario, Guía y lapicera"
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            {!!kitVideo && (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black/20">
-                <video
-                  className="h-full w-full object-cover"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  poster={kitImage}
-                  aria-label="Camila abriendo el kit del taller"
-                >
-                  <source src={kitVideo} />
-                </video>
-              </div>
-            )}
+          <div className="mt-6 sm:mt-10">
+            <PhotoCarousel slides={slides} />
           </div>
 
           <ul className="mt-4 grid gap-2 sm:mt-8 sm:gap-4 md:grid-cols-3">
