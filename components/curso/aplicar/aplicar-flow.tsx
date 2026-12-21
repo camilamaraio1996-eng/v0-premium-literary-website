@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -124,16 +124,16 @@ function InfoScreen({ onNext }: { onNext: () => void }) {
       <p className="mt-1 text-[15px] text-foreground/85">{I.routeNote}</p>
       <div className="mt-3 flex flex-col gap-2">
         {I.weeks.map((w) => (
-          <div key={w.name} className="flex gap-3 rounded-2xl border border-border p-4" style={{ background: CARD }}>
-            <div className="min-w-[88px]">
+          <div key={w.name} className="flex flex-col gap-1.5 rounded-2xl border border-border p-4 sm:flex-row sm:gap-4" style={{ background: CARD }}>
+            <div className="sm:min-w-[120px]">
               <p className="text-xs text-muted-foreground">{w.when}</p>
               <p className="font-serif text-lg text-primary">{w.name}</p>
             </div>
             <p className="text-[15px] leading-snug text-foreground/90">{w.text}</p>
           </div>
         ))}
-        <div className="flex gap-3 rounded-2xl bg-[var(--musgo)] p-4 text-[var(--crema)]">
-          <div className="min-w-[88px]">
+        <div className="flex flex-col gap-1.5 rounded-2xl bg-[var(--musgo)] p-4 text-[var(--crema)] sm:flex-row sm:gap-4">
+          <div className="sm:min-w-[120px]">
             <p className="text-xs text-[var(--crema)]/75">{I.extraWeek.when}</p>
             <p className="font-serif text-lg">{I.extraWeek.name}</p>
           </div>
@@ -179,12 +179,8 @@ function InfoScreen({ onNext }: { onNext: () => void }) {
 
 export function AplicarFlow({
   vslUrl,
-  info,
-  infoConfirmed,
 }: {
   vslUrl: string
-  info: ReactNode
-  infoConfirmed: ReactNode
 }) {
   const reduce = useReducedMotion()
   const [ready, setReady] = useState(false)
@@ -302,7 +298,6 @@ export function AplicarFlow({
 
   const idx = booking ? STEPS.length - 1 : STEPS.indexOf(step)
   const progress = idx / (STEPS.length - 1)
-  const showInfo = (step === 'final' && qualified) || !!booking
 
   const motionProps = reduce
     ? {}
@@ -461,8 +456,6 @@ export function AplicarFlow({
         </div>
       </section>
 
-      {/* Todo sobre el taller: solo para quien llegó al calendario o ya reservó */}
-      {showInfo && <div>{booking ? infoConfirmed : info}</div>}
     </>
   )
 }

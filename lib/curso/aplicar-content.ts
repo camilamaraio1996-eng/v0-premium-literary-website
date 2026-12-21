@@ -49,7 +49,7 @@ export const CONTENT = {
   info: {
     eyebrow: 'Esto es para vos',
     title: 'Taller de escritura creativa',
-    text: 'Tres meses para construir el hábito de escribir y darle forma a tu proyecto literario, acompañada paso a paso. Comienza en febrero 2027, con cupos limitados.',
+    text: 'Tres meses para construir el hábito de escribir y darle forma a tu proyecto literario, acompañado en cada paso. Comienza en febrero 2027, con cupos limitados.',
     routeTitle: 'Cómo es el recorrido',
     routeNote: 'Todas las semanas tienen actividades diarias: 5 por semana, 60 en total.',
     weeks: [

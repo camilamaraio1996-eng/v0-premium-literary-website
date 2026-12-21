@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 import { getSiteSettings } from '@/lib/cms'
 import { AplicarFlow } from '@/components/curso/aplicar/aplicar-flow'
-import { CursoInfo } from '@/components/curso/curso-info'
 
 export const metadata: Metadata = {
   title: 'Taller de escritura creativa | Camila Maraio',
@@ -32,8 +31,6 @@ export default async function AplicarPage() {
   } catch {
     settings = {}
   }
-  const kitImage = settings['curso_kit_image'] || '/images/taller-1-cuadernos.jpg'
-  const kitVideo = settings['curso_kit_video'] || ''
   // Video del inicio: el de Admin → Taller o, si está vacío, el de YouTube
   const vslUrl = settings['curso_vsl_url'] || 'https://youtu.be/jf-MaGSLej4'
 
@@ -41,8 +38,6 @@ export default async function AplicarPage() {
     <main style={palette} className="min-h-screen bg-background text-foreground">
       <AplicarFlow
         vslUrl={vslUrl}
-        info={<CursoInfo kitImage={kitImage} kitVideo={kitVideo} showReserve />}
-        infoConfirmed={<CursoInfo kitImage={kitImage} kitVideo={kitVideo} showReserve={false} />}
       />
     </main>
   )
