@@ -74,8 +74,8 @@ export const CONTENT = {
     includes: [
       {
         icon: 'pencil',
-        title: 'Un texto por semana, a partir de las actividades',
-        text: 'Cada semana escribís un texto desde las actividades. No son consignas al azar: te llevan a descubrir lo que te interesa y a encontrar tus propias temáticas, sin escribir sobre cosas que no tienen que ver con vos.',
+        title: 'Construir el hábito de escribir, y formar a partir de eso tu mapa de obra.',
+        text: 'Cada semana escribís un texto desde las actividades. No son consignas al azar: te llevan a descubrir lo que te interesa y a encontrar tus propias temáticas, sin escribir sobre cosas que no tienen que ver con vos. El último mes se hace la construcción del proyecto en base a todo lo visto en las semanas anteriores.',
       },
       {
         icon: 'package',
